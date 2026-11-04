@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "BookVault",
+    "slug": "bookvault",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "plugins": [
+      "expo-status-bar"
+    ]
+  }
+}
