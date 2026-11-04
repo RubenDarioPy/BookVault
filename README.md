@@ -73,7 +73,3 @@ Se tomaron como referencia las clases y los manuales disponibles en el directori
 | Manual del capítulo 5, parte 2, pp. 9-16 | Selección mediante botones, arreglos de estado y eliminación con `filter` |
 
 Se mantiene una sola pantalla para este hito. La navegación Stack/Tabs del manual del capítulo 3 queda para una entrega posterior, junto con las demás pantallas.
-
-El alcance exacto y el guion de revisión están en [la documentación de la primera entrega](docs/primera-entrega.md).
-
-**Enlace para compartir en la tarea:** https://github.com/RubenDarioPy/BookVault
