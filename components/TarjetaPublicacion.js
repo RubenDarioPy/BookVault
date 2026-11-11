@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { FORMATOS } from '../data/formatos';
 
 export default function TarjetaPublicacion({ publicacion, onEliminar }) {
@@ -7,6 +7,7 @@ export default function TarjetaPublicacion({ publicacion, onEliminar }) {
   return (
     <View style={styles.tarjeta}>
       <View style={styles.lomo} />
+      {publicacion.coverUri && <Image accessibilityLabel={`Portada de ${publicacion.title}`} source={{ uri: publicacion.coverUri }} style={styles.portada} resizeMode="cover" />}
       <View style={styles.contenido}>
         <Text style={styles.formato}>{formato.etiqueta}</Text>
         <Text style={styles.titulo}>{publicacion.title}</Text>
@@ -33,6 +34,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: '#E2E5DE', marginBottom: 12, overflow: 'hidden',
   },
   lomo: { width: 6, backgroundColor: '#91AA81' },
+  portada: { width: 68, height: 94, borderRadius: 6, marginLeft: 12, marginTop: 16, backgroundColor: '#ECEEDE' },
   contenido: { flex: 1, padding: 16 },
   formato: { color: '#526A4B', fontSize: 12, fontWeight: '700', marginBottom: 7 },
   titulo: { color: '#203C32', fontSize: 18, fontWeight: '700' },

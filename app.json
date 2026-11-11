@@ -12,7 +12,12 @@
       "softwareKeyboardLayoutMode": "resize"
     },
     "plugins": [
-      "expo-status-bar"
+      "expo-status-bar",
+      ["expo-camera", {
+        "cameraPermission": "BookVault necesita acceso a la cámara para fotografiar la portada de una publicación.",
+        "recordAudioAndroid": false,
+        "barcodeScannerEnabled": false
+      }]
     ]
   }
 }

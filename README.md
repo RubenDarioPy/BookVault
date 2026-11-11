@@ -73,3 +73,9 @@ Se tomaron como referencia las clases y los manuales disponibles en el directori
 | Manual del capítulo 5, parte 2, pp. 9-16 | Selección mediante botones, arreglos de estado y eliminación con `filter` |
 
 Se mantiene una sola pantalla para este hito. La navegación Stack/Tabs del manual del capítulo 3 queda para una entrega posterior, junto con las demás pantallas.
+
+## Cámara de portada
+
+Al registrar una publicación se puede fotografiar una portada de forma opcional. El permiso se solicita al pulsar «Fotografiar portada». La imagen puede previsualizarse, cambiarse o quitarse antes de añadirla; al guardarla aparece en la tarjeta. Si se deniega el permiso, se puede continuar sin foto y habilitarlo desde los ajustes del dispositivo.
+
+Las publicaciones se guardan solo en memoria y las fotos se crean en la caché temporal de la aplicación: no están garantizadas después de cerrar o recargar. Para comprobar la cámara, usar Expo Go en un dispositivo físico con cámara.
