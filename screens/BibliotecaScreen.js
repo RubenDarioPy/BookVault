@@ -3,7 +3,7 @@ import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet,
 import FormularioPublicacion from '../components/FormularioPublicacion';
 import TarjetaPublicacion from '../components/TarjetaPublicacion';
 
-export default function BibliotecaScreen() {
+export default function BibliotecaScreen({ navigation }) {
   const [publicaciones, setPublicaciones] = useState([]);
   const [siguienteId, setSiguienteId] = useState(1);
   const [publicacionAEliminar, setPublicacionAEliminar] = useState(null);
@@ -59,6 +59,9 @@ export default function BibliotecaScreen() {
                 Reuní tus libros, mangas, cómics y novelas gráficas en un solo lugar.
               </Text>
             </View>
+            <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Catalogo')} style={styles.aviso}>
+              <Text style={styles.textoAviso}>Explorar libros en Open Library →</Text>
+            </Pressable>
             <View style={styles.aviso}>
               <Text style={styles.textoAviso}>
                 Versión inicial: los registros duran esta sesión. Se perderán al cerrar o recargar la app.
