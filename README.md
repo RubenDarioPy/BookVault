@@ -2,18 +2,11 @@
 
 Aplicación móvil de biblioteca personal desarrollada con **React Native y Expo** como proyecto integrador de Desarrollo de Aplicaciones Móviles.
 
-## Primera entrega: versión 0.1.0
+## Biblioteca y catálogo
 
-Primer avance centrado en el hito de la **Semana 3**: una pantalla con formulario controlado, validación y alta/baja de elementos en una lista de estado. Permite registrar **libros, manga, cómics y novelas gráficas**.
+Registrá libros, manga, cómics y novelas gráficas con título, autor y una portada opcional. La biblioteca se guarda en este dispositivo con AsyncStorage y se recupera al abrir la app. La eliminación requiere confirmación.
 
-- Formulario con título, autor y selección de formato.
-- Validación de campos obligatorios, incluidos textos compuestos solo por espacios.
-- Listado de publicaciones con identificadores únicos y contador actualizado.
-- Eliminación con confirmación; cancelar conserva el registro.
-- Mensajes de resultado y estado de biblioteca vacía.
-- Diseño con Flexbox, área segura y adaptación al teclado.
-
-**Los registros se mantienen únicamente en memoria durante la sesión. Cerrar o recargar la aplicación los elimina.** Todas las publicaciones empiezan como pendientes de lectura. Esta entrega todavía no implementa el MVP completo de la ERS.
+Desde **Explorar libros en Open Library** podés buscar por título o autor y tocar un resultado para consultar la descripción y los temas. La búsqueda inicial muestra hasta 20 coincidencias para «Julio Verne». Las consultas requieren internet. La biblioteca personal se puede usar sin conexión una vez cargada la app.
 
 ## Ejecutar
 
@@ -26,7 +19,7 @@ npm ci
 npm start
 ```
 
-Escanear el QR desde Expo Go o pulsar `a` con el emulador Android abierto. También se puede ejecutar `npm run android`. La instalación inicial necesita internet; después, las funciones de esta versión no consultan servidores ni APIs. Metro debe estar accesible para cargar el proyecto en Expo Go.
+Escanear el QR desde Expo Go o pulsar `a` con el emulador Android abierto. También se puede ejecutar `npm run android`. Metro debe estar accesible para cargar el proyecto en Expo Go.
 
 La vista web está disponible como apoyo para revisar la interfaz:
 
@@ -41,41 +34,23 @@ npx expo install --check
 npx expo export --platform android
 ```
 
-## Estructura
+## Organización del proyecto
 
-```text
-BookVault/
-├── App.js                              # Área segura y pantalla principal
-├── index.js                            # Entrada de Expo
-├── app.json                            # Configuración del proyecto
-├── components/
-│   ├── FormularioPublicacion.js         # Campos controlados y validación
-│   └── TarjetaPublicacion.js            # Datos y acción de eliminar
-├── data/
-│   └── formatos.js                     # Formatos y etiquetas
-├── screens/
-│   └── BibliotecaScreen.js             # Lista de estado y confirmación
-└── docs/
-    └── primera-entrega.md               # Alcance, trazabilidad y comprobaciones
-```
-
-## Contenidos de clase aplicados
-
-Se tomaron como referencia las clases y los manuales disponibles en el directorio de estudio; no se redistribuyen sus PDFs en el repositorio.
-
-| Material | Aplicación en este avance |
+| Carpeta | Responsabilidad |
 | --- | --- |
-| Clase 1 | Proyecto Expo, JavaScript/JSX y ejecución con Expo Go |
-| Clase 2 | `View`, `Text`, `Pressable`, `StyleSheet` y Flexbox |
-| Clase 3, pp. 7-24 y 31-33 | `TextInput`, `useState`, eventos, validación y lista con altas/bajas; entrega en GitHub |
-| Manual del capítulo 4 | `flex`, `flexDirection`, `flexShrink`, `gap` y `flexWrap` |
-| Manual del capítulo 5, pp. 1-3 y 6 | `SafeAreaView`, `Modal`, `KeyboardAvoidingView` y `FlatList` |
-| Manual del capítulo 5, parte 2, pp. 9-16 | Selección mediante botones, arreglos de estado y eliminación con `filter` |
+| `navigation/` | Stack de biblioteca, catálogo y detalle |
+| `screens/` | Interfaz de cada pantalla |
+| `components/` | Formulario, cámara, tarjetas y estados de consulta |
+| `hooks/` | Carga de la biblioteca y ciclo de las consultas con cancelación y reintento |
+| `services/` y `constants/` | Peticiones a Open Library y configuración del catálogo |
+| `storage/` | Lectura y escritura en AsyncStorage y gestión de imágenes |
+| `data/` | Formatos de publicación |
 
-Se mantiene una sola pantalla para este hito. La navegación Stack/Tabs del manual del capítulo 3 queda para una entrega posterior, junto con las demás pantallas.
+## Demostración de las clases 5 a 7
 
-## Cámara de portada
+1. Registrá una obra. Para adjuntar una portada, tocá **Fotografiar portada**, concedé el permiso y tomá la foto. También podés completar el alta sin imagen.
+2. Recargá BookVault. La publicación y su portada deben seguir en la biblioteca. En Android e iOS, la foto guardada se copia desde la caché al directorio de documentos de la app. En web queda en el almacenamiento del navegador para ese sitio.
+3. Abrí el catálogo, buscá un título y entrá en su ficha. Volvé para recuperar la lista. Para probar el reintento, cortá la conexión antes de buscar y restablecela antes de tocar **Reintentar**.
+4. Eliminá la obra con confirmación y recargá para comprobar la baja.
 
-Al registrar una publicación se puede fotografiar una portada de forma opcional. El permiso se solicita al pulsar «Fotografiar portada». La imagen puede previsualizarse, cambiarse o quitarse antes de añadirla; al guardarla aparece en la tarjeta. Si se deniega el permiso, se puede continuar sin foto y habilitarlo desde los ajustes del dispositivo.
-
-Las publicaciones se guardan solo en memoria y las fotos se crean en la caché temporal de la aplicación: no están garantizadas después de cerrar o recargar. Para comprobar la cámara, usar Expo Go en un dispositivo físico con cámara.
+La clase 5 se refleja en las consultas con `fetch`, la lista y el detalle. La clase 6 aporta permisos de cámara y persistencia. La organización de la navegación, los componentes, el servicio y los hooks sigue el codelab corregido de la clase 7.
