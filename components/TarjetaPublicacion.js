@@ -1,13 +1,16 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { FORMATOS } from '../data/formatos';
 
+import { portadaDe } from '../storage/biblioteca';
+
 export default function TarjetaPublicacion({ publicacion, onEliminar }) {
   const formato = FORMATOS.find((opcion) => opcion.valor === publicacion.format);
 
+  const portada = portadaDe(publicacion);
   return (
     <View style={styles.tarjeta}>
       <View style={styles.lomo} />
-      {publicacion.coverUri && <Image accessibilityLabel={`Portada de ${publicacion.title}`} source={{ uri: publicacion.coverUri }} style={styles.portada} resizeMode="cover" />}
+      {portada && <Image accessibilityLabel={`Portada de ${publicacion.title}`} source={{ uri: portada }} style={styles.portada} resizeMode="cover" />}
       <View style={styles.contenido}>
         <Text style={styles.formato}>{formato.etiqueta}</Text>
         <Text style={styles.titulo}>{publicacion.title}</Text>

@@ -56,13 +56,19 @@ export default function FormularioPublicacion({ onAgregar }) {
     }
   }
 
-  function manejarAgregar() {
+  async function manejarAgregar() {
     if (!titulo.trim() || !autor.trim()) {
       setError('Completá el título y el autor para añadir la publicación.');
       return;
     }
 
-    onAgregar({ title: titulo.trim(), author: autor.trim(), format: formato, coverUri: portadaUri });
+    try {
+      const guardado = await onAgregar({ title: titulo.trim(), author: autor.trim(), format: formato, coverUri: portadaUri });
+      if (!guardado) return;
+    } catch {
+      setError('No se pudo guardar. Revisá el espacio disponible e intentá nuevamente.');
+      return;
+    }
     setTitulo('');
     setAutor('');
     setFormato('book');
