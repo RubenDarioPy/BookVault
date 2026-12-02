@@ -45,12 +45,3 @@ npx expo export --platform android
 | `services/` y `constants/` | Peticiones a Open Library y configuración del catálogo |
 | `storage/` | Lectura y escritura en AsyncStorage y gestión de imágenes |
 | `data/` | Formatos de publicación |
-
-## Demostración de las clases 5 a 7
-
-1. Registrá una obra. Para adjuntar una portada, tocá **Fotografiar portada**, concedé el permiso y tomá la foto. También podés completar el alta sin imagen.
-2. Recargá BookVault. La publicación y su portada deben seguir en la biblioteca. En Android e iOS, la foto guardada se copia desde la caché al directorio de documentos de la app. En web queda en el almacenamiento del navegador para ese sitio.
-3. Abrí el catálogo, buscá un título y entrá en su ficha. Volvé para recuperar la lista. Para probar el reintento, cortá la conexión antes de buscar y restablecela antes de tocar **Reintentar**.
-4. Eliminá la obra con confirmación y recargá para comprobar la baja.
-
-La clase 5 se refleja en las consultas con `fetch`, la lista y el detalle. La clase 6 aporta permisos de cámara y persistencia. La organización de la navegación, los componentes, el servicio y los hooks sigue el codelab corregido de la clase 7.
