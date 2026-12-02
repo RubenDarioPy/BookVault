@@ -1,14 +1,14 @@
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native';
-import BibliotecaScreen from './screens/BibliotecaScreen';
+import AppNavigator from './navigation/AppNavigator';
 
 export default function App() {
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView edges={['left', 'right', 'bottom']} style={styles.container}>
         <StatusBar style="dark" />
-        <BibliotecaScreen />
+        <AppNavigator />
       </SafeAreaView>
     </SafeAreaProvider>
   );

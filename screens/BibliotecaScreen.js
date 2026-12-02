@@ -3,34 +3,37 @@ import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet,
 import FormularioPublicacion from '../components/FormularioPublicacion';
 import TarjetaPublicacion from '../components/TarjetaPublicacion';
 
-export default function BibliotecaScreen() {
-  const [publicaciones, setPublicaciones] = useState([]);
-  const [siguienteId, setSiguienteId] = useState(1);
+import useBiblioteca from '../hooks/useBiblioteca';
+import EstadoConsulta from '../components/EstadoConsulta';
+import { agregarObra, eliminarObra } from '../storage/biblioteca';
+
+export default function BibliotecaScreen({ navigation }) {
+  const { publicaciones, cargando, errorCarga, reintentar, guardar } = useBiblioteca();
   const [publicacionAEliminar, setPublicacionAEliminar] = useState(null);
   const [mensaje, setMensaje] = useState('');
 
-  function agregarPublicacion(datos) {
-    const nuevaPublicacion = {
-      id: String(siguienteId),
-      ...datos,
-      status: 'pending',
-    };
-    setPublicaciones((actuales) => [nuevaPublicacion, ...actuales]);
-    setSiguienteId((actual) => actual + 1);
-    setMensaje(`Se añadió «${datos.title}» a esta sesión.`);
+  async function agregarPublicacion(datos) {
+    const guardado = await guardar(agregarObra, datos);
+    if (guardado) setMensaje(`Se añadió «${datos.title}» a tu biblioteca.`);
+    return guardado;
   }
 
-  function confirmarEliminacion() {
-    setPublicaciones((actuales) => actuales.filter(
-      (publicacion) => publicacion.id !== publicacionAEliminar.id,
-    ));
-    setMensaje(`Se eliminó «${publicacionAEliminar.title}» de esta sesión.`);
+  async function confirmarEliminacion() {
+    try {
+      if (await guardar(eliminarObra, publicacionAEliminar)) {
+        setMensaje(`Se eliminó «${publicacionAEliminar.title}».`);
+      }
+    } catch {
+      setMensaje('No se pudo eliminar la publicación. Volvé a intentarlo.');
+    }
     setPublicacionAEliminar(null);
   }
 
   function cancelarEliminacion() {
     setPublicacionAEliminar(null);
   }
+
+  if (cargando || errorCarga) return <EstadoConsulta cargando={cargando} error={errorCarga} reintentar={reintentar} />;
 
   return (
     <KeyboardAvoidingView
@@ -59,11 +62,9 @@ export default function BibliotecaScreen() {
                 Reuní tus libros, mangas, cómics y novelas gráficas en un solo lugar.
               </Text>
             </View>
-            <View style={styles.aviso}>
-              <Text style={styles.textoAviso}>
-                Versión inicial: los registros duran esta sesión. Se perderán al cerrar o recargar la app.
-              </Text>
-            </View>
+            <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Catalogo')} style={styles.aviso}>
+              <Text style={styles.textoAviso}>Explorar libros en Open Library →</Text>
+            </Pressable>
             <FormularioPublicacion onAgregar={agregarPublicacion} />
             <View style={styles.encabezadoLista}>
               <Text style={styles.tituloLista}>Mis publicaciones</Text>
@@ -85,7 +86,6 @@ export default function BibliotecaScreen() {
         renderItem={({ item }) => (
           <TarjetaPublicacion publicacion={item} onEliminar={setPublicacionAEliminar} />
         )}
-        ListFooterComponent={<Text style={styles.pie}>BookVault · Primer avance</Text>}
       />
 
       <Modal
@@ -98,7 +98,7 @@ export default function BibliotecaScreen() {
           <View style={styles.modal}>
             <Text style={styles.tituloLista}>¿Eliminar publicación?</Text>
             <Text style={styles.textoModal}>
-              Se quitará «{publicacionAEliminar?.title}» de tu biblioteca de esta sesión.
+              Se quitará «{publicacionAEliminar?.title}» de tu biblioteca.
             </Text>
             <View style={styles.accionesModal}>
               <Pressable accessibilityRole="button" onPress={cancelarEliminacion} style={styles.botonModal}>
